@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Apps</title>
+
+<style>
+body {
+    margin:0;
+    font-family:-apple-system;
+    background:#f5f6fa;
+}
+
+.container {
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.app-card {
+    background:#fff;
+    border-radius:20px;
+    padding:15px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.app-header {
+    display:flex;
+    align-items:center;
+}
+
+.app-logo {
+    width:60px;
+    height:60px;
+    border-radius:15px;
+    margin-right:15px;
+}
+
+.app-title {
+    font-weight:600;
+}
+
+.app-desc {
+    font-size:13px;
+    color:#666;
+}
+
+.screenshots {
+    display:flex;
+    overflow-x:auto;
+    margin-top:10px;
+}
+
+.screenshots img {
+    width:140px;
+    border-radius:15px;
+    margin-right:10px;
+}
+
+.app-btn {
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 14px;
+    background:#007AFF;
+    color:#fff;
+    border-radius:20px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="apps"></div>
+
+<script>
+
+// 🔥 ALL APPS DATA (EDIT HERE ONLY)
+const apps = [
+
+{
+title:"AI Cleaner",
+desc:"Clean storage, remove duplicates & boost performance.",
+link:"https://apps.apple.com/app/id6761526233",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ab/0e/aa/ab0eaa72-b5b7-fe46-d594-ce48769aa281/Placeholder.mill/400x400bb-75.jpg",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/85/20/3285207d-a3b6-6f15-dfc2-7d24292f9078/ss1.png/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/78/0a/be/780abe7b-4c02-2b51-7416-2bf706c15166/ss2.png/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/93/1b/21/931b219c-5859-4f79-9571-9ca71a9e4520/ss3.png/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/85/a0/32/85a03282-6bbb-3c34-e4ed-670259bee5a1/ss4.png/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e0/8d/c0/e08dc052-821d-7345-e490-226f93d7a98b/ss6.png/600x1300bb.webp"
+]
+},
+
+{
+title:"Dual WA: Direct Chat & Web",
+desc:"Send WhatsApp messages without saving contacts. Use WhatsApp Web, QR scanner, dual accounts, and stylish fonts.",
+link:"https://apps.apple.com/us/app/dual-wa-direct-chat-web/id1632588889",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/47/87/53/478753b9-b987-e11b-590d-9df5a18eb3c7/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/eb/81/5ceb81c1-498c-fc34-4ef0-1354cdcd3b2d/13.jpg/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/64/33/d56433d5-d7e5-e41d-d9f4-3be589eb0e06/38.jpg/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/3d/f6/b03df6e7-ceb6-b293-db75-8a062404be7f/42.jpg/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/01/eb/65/01eb6597-ed8e-c605-0f69-2b59456703b4/41.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/64/33/d56433d5-d7e5-e41d-d9f4-3be589eb0e06/38.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c6/17/af/c617af93-5320-7458-1411-9034c0169b61/37.jpg/600x1300bb.webp",
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d7/c0/31/d7c03154-c0f6-a092-46a4-c4a96a274fd1/46.jpg/600x1300bb.webp"  
+]
+},
+
+{
+title:"Square Fit Photo - No Crop",
+desc:"Square Fit Photo - No Crop provides lot of powerful photo editing tools. You can easily create a unique photo with instant square, effect, filter, text, blur, no crop, sticker, emoji, background and much more.",
+link:"https://apps.apple.com/us/app/square-fit-photo-no-crop/id6443407881",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/c6/76/37c67649-1ca7-9490-a62c-0341e346ef44/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9d/3e/e8/9d3ee8f3-cd71-2bcc-054b-bd6e53477a30/1.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/fb/6a/bbfb6a60-03af-66bc-e276-3278ed37fb0d/0892a535-ad6d-428b-a4de-04a778855b9e_2.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7a/13/10/7a1310aa-6468-36f2-dc67-d864dcf4d5c5/07f6164b-643a-4253-9bb6-c01b28e33015_3.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/06/9f/a9069fc0-efa8-8638-a6aa-04dfa72ef9f4/96c10b09-2146-4242-928d-fd507bbf7eb4_4.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/36/31/16/363116a7-cce7-c42c-4070-07869e1f4076/e26631c6-ac29-46d8-911e-5810218b0b94_5.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c3/1e/34/c31e3474-40e7-bc8b-0897-e5a8fbc9afb6/6__U00281_U0029.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a4/65/95/a4659565-e969-2055-35f6-d504cb64c20d/3b97bf09-4c58-411d-a949-273714da39d7_6.png/600x1300bb.webp"
+]
+},
+  {
+title:"PDF Compressor: Scan & Edit",
+desc:"Compress PDF files instantly and reduce file size without losing quality. Optimize, shrink, and share documents faster with the easiest PDF Compressor app.",
+link:"https://apps.apple.com/us/app/pdf-compressor-scan-edit/id1661782548",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4f/4e/9d/4f4e9d97-47eb-421f-4309-b27b7f6f4646/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/e3/a6/86e3a698-97c2-d926-51eb-047159a157b6/final.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/d7/ba/2cd7ba3c-7243-c8d5-6c24-ec6baa3fcd6e/2.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/4d/a3/584da3d1-00a5-2288-17a7-c1ed8c7fb3be/16.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ac/a1/aa/aca1aaba-9e73-8015-36d9-831a3a59ebb7/15.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ed/89/53/ed895303-1db7-3d64-a60d-9486fcb0ca57/13.jpg/600x1300bb.webp"
+]
+},
+  {
+title:"Photo Gallery - Media Manager",
+desc:"Photo Gallery – Media Manager, Organize • Clean • Delete Duplicates • Free Up Space",
+link:"https://apps.apple.com/us/app/photo-gallery-media-manager/id6758968589",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/da/6e/6dda6e39-8485-18e9-2f6d-7cb6aa49849c/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c2/30/ca/c230caf3-d7f9-8b2a-66bf-3ef7a31a7a7a/Apple_iPhone_16_Pro_Max_Screenshot_1.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/42/75/f542758a-a730-925e-acb3-1cdd78038fd9/Apple_iPhone_16_Pro_Max_Screenshot_2.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/17/87/b1/1787b144-c405-5f69-1480-e4eb91191b03/Apple_iPhone_16_Pro_Max_Screenshot_3.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/94/61/c3/9461c3d7-d08e-c741-95bb-095ed4463a4c/Apple_iPhone_16_Pro_Max_Screenshot_4.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/69/8f/37698fee-45cd-51ad-7754-c0120ebfd65d/Apple_iPhone_16_Pro_Max_Screenshot_5.png/600x1300bb.webp"
+]
+},
+  {
+title:"30 Day Workout - Home Fitness",
+desc:"30 Day Workout – Home Fitness &amp; Weight Loss Get fit at home with quick, effective daily workouts — no equipment needed!",
+link:"https://apps.apple.com/us/app/30-day-workout-home-fitness/id1572483815",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/78/e8/41/78e8415b-6bd5-551f-6247-995e63152274/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/aa/dd/61/aadd615c-9e4e-acc4-b619-d61e8e09fb54/1-Home_Fitness-30_Day_Workout-SS.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/25/93/f0/2593f04d-5e02-b272-7b17-9d96863213e4/2-Home_Fitness-30_Day_Workout-SS.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c2/51/9f/c2519f74-951d-863b-d794-af89ad647efe/fffff.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/70/09/407009c0-0418-c4a0-f760-dab856791874/4-Home_Fitness-30_Day_Workout-SS.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1f/ef/23/1fef23d2-2cfc-2754-7112-1abfe46a8a4d/6-Home_Fitness-30_Day_Workout-SS.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/79/39/e3/7939e355-2ed2-f6e9-4807-de5c3d097ddb/8-Home_Fitness-30_Day_Workout-SS.jpg/600x1300bb.webp"
+]
+},
+  {
+title:"Pregnancy Yoga App",
+desc:"Pregnancy exercise (Prenatal):All exercises are divided in different training programs with respected to time-step. Each training program contains safe pregnancy yoga exercise for normal delivery for the corresponding trimester.",
+link:"https://apps.apple.com/us/app/pregnancy-yoga-app/id1579313644",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/0e/c3/700ec39f-10e5-c9b7-45ca-1146fd9a693f/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d1/eb/19/d1eb1903-0e0b-78b5-b09f-d0a7e255b78d/Pregnancy_Yoga_App_iPhone_14_Plus__Banner.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c9/c7/dc/c9c7dc94-baeb-591c-7232-03032f28a706/98ca1d30-89c4-411e-8b15-135c653ef47b_1.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/be/1d/32be1d86-7d36-26f2-faf5-284f57e85460/3b507c2d-87eb-4e20-8fb7-c8048956c368_3.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/df/d0/2c/dfd02c01-4c07-d4e1-326d-ed76bdcd96dd/e2744225-980d-4c0a-ac4e-3b5a1bba4097_2.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/d9/3b/64d93b10-72c9-d3a3-5e47-4a54b617836a/04c6dafd-c3bf-4d7d-863f-cbd991c18995_5.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d1/6f/24/d16f249b-a62c-3154-e71c-3789b9a40bfd/7b4096c8-5677-4556-8100-fe5b5ecc848c_6.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/86/7d/ab/867dab09-f340-861e-ef42-ba2454df8430/169ca623-2c87-4e72-86bc-328590b080a1_4.jpg/600x1300bb.webp"
+]
+},
+  {
+title:"Yoga for Beginners App",
+desc:"Yoga for Beginners is your all-in-one guide to start and maintain a daily yoga practice, no matter your experience level",
+link:"https://apps.apple.com/us/app/yoga-for-beginners-app/id1613728789",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b5/be/31/b5be3181-cd1c-1ade-e6c9-c800d98e252c/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/400x400ia-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5a/fe/92/5afe925d-bea3-59f6-06f0-d98cc2f5fb91/Pregnancy_Yoga_App_iPhone_14_Plus__Banner.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/05/8a/e8058ae0-4657-700f-a6f4-f4e3c0a6d757/20f4ca10-6f87-42b6-ace1-80fe4feba4b9_Apple_iPhone_11_Pro_Max_Screenshot_1.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/aa/21/b4aa21c7-fb00-ce65-2829-d1e962fcf30d/58d1a0f3-d7d8-470e-864e-94257af415b9_Apple_iPhone_11_Pro_Max_Screenshot_2.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fb/db/16/fbdb16ef-05d4-83bd-6503-0a9d47d992f0/b1b47993-b59b-4cfa-a10a-1f746ee7e8a1_Apple_iPhone_11_Pro_Max_Screenshot_3.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/73/9f/d6/739fd632-2911-5f23-ac52-d11f35d6c1be/c21968cb-e9f7-4f6b-8952-0b5d4a11a53a_Apple_iPhone_11_Pro_Max_Screenshot_4.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/09/53/56/095356d1-2184-c863-2df7-e48c7cc63286/435e1c26-97a6-4934-a1d7-26a30876762c_Apple_iPhone_11_Pro_Max_Screenshot_5.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d7/44/c2/d744c290-72aa-c8e0-f7c4-16cccaa258d3/7535892e-73e4-4a2a-91a1-1af9ed5f6929_Apple_iPhone_11_Pro_Max_Screenshot_6.png/600x1300bb.webp"
+]
+},
+  {
+title:"Workout: 30 Day Home Fitness",
+desc:"Get fit at home with 30-day workouts for arms, abs, legs &amp; more. No equipment needed! Track progress, burn fat, and build muscle with pro guidance &amp; animations.",
+link:"https://apps.apple.com/us/app/workout-30-day-home-fitness/id6450386214",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/f7/71/b7f771b6-88d8-9c30-ed8b-285a31669203/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/400x400ia-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/be/85/c9/be85c94f-1761-affa-9f85-2af46cb65d26/19.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/4a/c0/414ac0f3-70c4-b66f-c0c7-c4226ec13669/3.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/6d/da/576ddad0-9f73-f8a2-c68d-cb42672c5179/2.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9a/9a/0a/9a9a0a4e-7b1e-8297-0aa6-f22424e1567e/7.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/13/9d/b5/139db527-d522-2a55-9001-b0cfdff9949a/5.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/07/58/14/075814ec-0479-0d62-1996-4c49fed61050/4.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/55/07/0d/55070da8-b51a-7cda-3cef-463356731904/6.png/460x998bb.webp"
+]
+},
+  {
+title:"Christmas Photo Editor 2026",
+desc:"Get collection of charming Merry Christmas photo frames and templet with 'Christmas Photo Editor",
+link:"https://apps.apple.com/us/app/christmas-photo-editor-2026/id6443913652",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/59/21/1459214e-7210-3dfd-ff2a-9bb8f3cafbe5/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/400x400ia-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2b/50/43/2b50434e-aeea-07ce-0a0b-5f4bad886a2e/48.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/05/46/fe/0546fec1-e8e4-947a-08da-e38abc7f3870/49.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/94/0c/b7/940cb7fb-c777-05be-a3e0-3945d2881f7c/50.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ef/03/c5/ef03c5c6-b563-198f-9009-5b72d4a59080/51.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7a/7e/1c/7a7e1ca2-8b45-09d5-7afa-4d3a2849b1e6/53.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/42/9a/a8/429aa8e6-130f-582e-0d81-965153fbf7a9/54.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e7/68/4c/e7684c0a-ea2c-0cde-f538-e73093e9bd26/52.jpg/460x998bb.webp"
+]
+},
+  {
+title:"Photo & Video Frame Editor",
+desc:"Unleash AI magic on your photos and videos! SnapFrame is the easy, fun AI photo editor that turns ordinary snaps into stunning masterpieces with smart frames, effects, stickers, music, and effortless edits. Whether you're making Instagram Stories, TikTok videos, Reels, or WhatsApp shares, elevate your content in seconds—no pro skills needed!",
+link:"https://apps.apple.com/us/app/photo-video-frame-editor/id1643482834",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2a/14/08/2a140823-8dd4-c2a7-8fb7-236bab31dec9/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/5b/92/21/5b92217e-8402-b4e7-a831-ac8b683944a6/17edb3c4-6d42-40c2-a197-58af46c7154d_1.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/90/c7/93/90c793ab-efe3-2080-d28d-83cbeef21155/520a3110-5422-40df-a506-9ffa4f986198_2.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/31/23/ef/3123efcb-f482-287b-1833-cd6681e977c2/306cca99-48af-4f26-b33e-68134b7dcf4b_3.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/34/fd/3e/34fd3e29-10f8-b984-87db-85740da3eacb/a6c4a2dd-bc08-4b2c-b42f-d6d5bf9d329f_4.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/d1/b2/45/d1b2456d-3fe1-a069-560a-883f12430450/95c5955b-92e7-46bb-95bb-5408bdc0c1ca_5.png/600x1300bb.webp"
+]
+},
+  {
+title:"PDF Scanner App - Scan Docs",
+desc:"Scan documents, convert images to PDF, and create professional files in seconds — completely offline. Turn your iPhone into a powerful PDF scanner.",
+link:"https://apps.apple.com/us/app/pdf-scanner-app-scan-docs/id6443623117",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a6/43/f1/a643f10d-7f39-bbb9-7ed1-dc747721eaed/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1e/64/02/1e6402a4-d471-bd64-fc42-8fe33eaa87d0/Apple_iPhone_16_Pro_Max_Screenshot_1.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7d/ec/62/7dec624c-b36d-baf1-f944-ef04b5ca8b84/Apple_iPhone_16_Pro_Max_Screenshot_7.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ab/2b/42/ab2b4299-edc0-b0d3-5d0a-4cfee39fff5e/Apple_iPhone_16_Pro_Max_Screenshot_2.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/aa/66/ab/aa66ab14-8c29-e406-bebb-fe71742ad3e7/Apple_iPhone_16_Pro_Max_Screenshot_4.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9e/25/14/9e2514ff-7115-6f75-776d-48cf13a46376/Apple_iPhone_16_Pro_Max_Screenshot_5.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/9c/63/369c63ac-4e2c-beb9-062b-0e970035448b/Apple_iPhone_16_Pro_Max_Screenshot_6.png/460x998bb.webp"
+]
+},
+  {
+title:"‎GPS Map Camera: Area Measure",
+desc:"GPS Map Camera: Area Measure is your all-in-one smart GPS tool to capture location photos, measure land area, explore nearby places, and navigate routes with precision.",
+link:"https://apps.apple.com/us/app/gps-map-camera-area-measure/id6760760213",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/af/4c/8faf4c39-199e-eb9d-adc0-fc76983b38fa/Placeholder.mill/400x400bb-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/6a/02/456a024c-275d-5723-4917-ed5f507c4d0c/Apple_iPhone_16_Pro_Max_Screenshot_1.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5b/d7/45/5bd74528-49e0-2d6c-29c9-d71d2a14a0a4/Apple_iPhone_16_Pro_Max_Screenshot_2.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/53/2f/51/532f515a-d25a-d28e-6662-6a38cc409a82/Apple_iPhone_16_Pro_Max_Screenshot_3.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/51/9c/70519c56-44a5-8065-9e19-cb06a6924724/Apple_iPhone_16_Pro_Max_Screenshot_4.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/dd/7d/e9dd7d9e-b768-0402-d238-f8794fa66b9b/Apple_iPhone_16_Pro_Max_Screenshot_6.png/460x998bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c6/58/5a/c6585a0f-0ef7-b384-233f-8fc584f7a2f9/Apple_iPhone_16_Pro_Max_Screenshot_5.png/460x998bb.webp"
+]
+},
+  {
+title:"Positive Vibes: Daily Quotes",
+desc:"Transform your mindset and brighten your day with Positive Vibes: Daily Quotes! Start every morning with powerful words of encouragement, inspiration, and motivation. Whether you need a boost of confidence, a reminder to stay positive, or a push toward your goals",
+link:"https://apps.apple.com/us/app/positive-vibes-daily-quotes/id1610742002",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/54/35/5a/54355ace-08b6-edba-5508-49de68224749/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/400x400ia-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/e1/28/aa/e128aabe-4a84-d7ef-2160-f7df6f7a6300/a96b7d08-5f27-4f68-8b69-b2c3ab1f1282_Apple_iPhone_11_Pro_Max_Screenshot_1.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/7c/08/dc/7c08dc34-608a-1582-522a-fbbe7ce9daa5/fff1d04d-c872-498a-9575-745fd1c5cdf9_Apple_iPhone_11_Pro_Max_Screenshot_6.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/2b/c9/53/2bc95379-ad64-53f6-81a1-67e8cd9c069a/a296164e-af2f-420f-9edd-c8edfe408999_Apple_iPhone_11_Pro_Max_Screenshot_2.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/5a/e4/f0/5ae4f028-191d-3abb-d3a5-3a7744e22e14/aa1ff8f5-2e6c-41cf-9d49-eac913d5673c_Apple_iPhone_11_Pro_Max_Screenshot_3.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/8c/ce/7b/8cce7b90-79d2-0cd0-d69d-2b5d0e8c7868/b38107e5-62e7-443b-aa82-08eff7d1fe35_Apple_iPhone_11_Pro_Max_Screenshot_4.png/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/11/7b/83/117b83e3-e633-431e-8703-ba07e04c8256/dc80a01e-8e15-478e-be7e-a40e7eac9094_Apple_iPhone_11_Pro_Max_Screenshot_5.png/600x1300bb.webp"
+]
+},
+  {
+title:"Kids Learn App",
+desc:"Kids Learn App is a fun, educational app designed to help children aged 2–8 years learn through play! Whether your child is just starting preschool or already in elementary school, this app makes learning exciting, colorful, and easy to follow.",
+link:"https://apps.apple.com/us/app/kids-learn-app/id1634214147",
+logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/98/f8/a398f87d-6b02-fac1-6a94-5403efc94093/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/400x400ia-75.webp",
+screens:[
+"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c8/9e/1d/c89e1df2-5fd5-6c07-a665-08da6b3eb77e/27.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ce/c3/ad/cec3ad32-3fd0-7bec-9356-eb75f57c6cce/32.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/20/8e/ef/208eef44-3923-1a38-2e9e-72cb4151a7ca/29.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0b/37/7c/0b377cb4-6971-c4b2-5d6f-2b5dfb069161/30.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d8/c2/c3/d8c2c364-76f7-01e7-fb93-79ab8aa5c9a3/35.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ab/bc/32/abbc32c1-7cc9-5f6a-33a1-b1d1e7571337/33.jpg/600x1300bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a2/d8/d2/a2d8d25b-63ff-8e78-17e4-751709b3569b/36.jpg/460x996bb.webp",
+  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/bc/47/e9bc474d-0794-984f-cab1-7a7ad70b4061/34.jpg/460x996bb.webp"
+]
+}
+// 👉 Add ALL your apps same format
+
+];
+
+// UI RENDER
+const container = document.getElementById("apps");
+
+apps.forEach(app => {
+    container.innerHTML += `
+    <div class="app-card">
+        <div class="app-header">
+            <img src="${app.logo}" class="app-logo">
+            <div>
+                <div class="app-title">${app.title}</div>
+                <div class="app-desc">${app.desc}</div>
+            </div>
+        </div>
+
+        <div class="screenshots">
+            ${app.screens.map(img => `<img src="${img}">`).join("")}
+        </div>
+
+        <a href="${app.link}" class="app-btn">Download</a>
+    </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>
